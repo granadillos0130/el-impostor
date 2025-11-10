@@ -6,10 +6,9 @@ const { Server } = require("socket.io");
 const app = express();
 const server = http.createServer(app);
 
-// 🔥 Agregar CORS para Render
 const io = new Server(server, {
   cors: {
-    origin: "*", // Permite todas las conexiones
+    origin: "*",
     methods: ["GET", "POST"]
   }
 });
@@ -35,6 +34,7 @@ io.on("connection", (socket) => {
       maxPlayers,
       players: {},
       started: false,
+      impostorId: null, // 🔥 Guardamos quién es el impostor
     };
 
     socket.join(roomId);
@@ -73,9 +73,15 @@ io.on("connection", (socket) => {
       return cb({ ok: false, error: "Solo el anfitrión puede iniciar" });
 
     room.started = true;
-    const playerIds = Object.keys(room.players);
-    const impostorId =
-      playerIds[Math.floor(Math.random() * playerIds.length)];
+    
+    const playerIds = Object.keys(room.players).filter(id => id !== room.hostId);
+    
+    if (playerIds.length < 3) {
+      return cb({ ok: false, error: "Se necesitan mínimo 3 jugadores (sin contar al anfitrión)" });
+    }
+    
+    const impostorId = playerIds[Math.floor(Math.random() * playerIds.length)];
+    room.impostorId = impostorId; // 🔥 Guardamos el impostor
 
     playerIds.forEach((id) => {
       const isImpostor = id === impostorId;
@@ -83,6 +89,48 @@ io.on("connection", (socket) => {
         role: isImpostor ? "IMPOSTOR" : "PLAYER",
         word: isImpostor ? null : room.word,
       });
+    });
+
+    // 🔥 Enviar info completa al host con roles
+    const playersWithRoles = Object.keys(room.players).map(id => ({
+      name: room.players[id].name,
+      role: id === room.hostId ? "HOST" : (id === impostorId ? "IMPOSTOR" : "PLAYER")
+    }));
+
+    io.to(room.hostId).emit("gameStarted", {
+      players: playersWithRoles,
+      word: room.word
+    });
+
+    io.to(roomId).emit("roomUpdate", {
+      roomId,
+      players: Object.values(room.players).map((p) => p.name),
+      started: room.started,
+    });
+
+    cb({ ok: true });
+  });
+
+  // 🔥 NUEVA PARTIDA
+  socket.on("newGame", ({ roomId, newWord }, cb) => {
+    const room = rooms[roomId];
+    if (!room) return cb({ ok: false, error: "Sala no encontrada" });
+    if (socket.id !== room.hostId)
+      return cb({ ok: false, error: "Solo el anfitrión puede reiniciar" });
+
+    if (!newWord || newWord.trim() === "") {
+      return cb({ ok: false, error: "Debes ingresar una palabra nueva" });
+    }
+
+    // Reiniciar estado del juego
+    room.word = newWord.trim();
+    room.started = false;
+    room.impostorId = null;
+
+    // Notificar a todos que se reinició
+    const playerIds = Object.keys(room.players).filter(id => id !== room.hostId);
+    playerIds.forEach((id) => {
+      io.to(id).emit("gameReset");
     });
 
     io.to(roomId).emit("roomUpdate", {

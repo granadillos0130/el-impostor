@@ -82,33 +82,94 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  // ================== host.html ==================
-  if (path.endsWith("/host.html")) {
-    const params = new URLSearchParams(window.location.search);
-    const roomId = params.get("room");
-    const hostName = params.get("name") || "Anfitrión"; // 🔥 Leemos el nombre de la URL
+ // ================== host.html ==================
+if (path.endsWith("/host.html")) {
+  const params = new URLSearchParams(window.location.search);
+  const roomId = params.get("room");
+  const hostName = params.get("name") || "Anfitrión";
+  
+  document.getElementById("roomId").innerText = roomId;
+
+  const playersList = document.getElementById("players");
+  const startBtn = document.getElementById("startBtn");
+  const newGameBtn = document.getElementById("newGameBtn");
+  const pregameControls = document.getElementById("pregameControls");
+  const ingameControls = document.getElementById("ingameControls");
+  const wordDisplay = document.getElementById("wordDisplay");
+
+  socket.emit("joinRoom", { roomId, playerName: hostName, isHost: true }, (res) => {
+    console.log("Host joined:", res);
+  });
+
+  startBtn.onclick = () => {
+    console.log("Emit startGame:", roomId);
+    socket.emit("startGame", { roomId }, (res) => {
+      console.log("Respuesta startGame:", res);
+      if (!res.ok) {
+        alert(res.error);
+      }
+    });
+  };
+
+  // 🔥 Nueva partida
+  newGameBtn.onclick = () => {
+    const newWord = document.getElementById("newWord").value.trim();
+    if (!newWord) {
+      alert("⚠️ Ingresa una palabra nueva");
+      return;
+    }
+
+    socket.emit("newGame", { roomId, newWord }, (res) => {
+      if (res.ok) {
+        document.getElementById("newWord").value = "";
+        alert("✅ Nueva partida iniciada");
+      } else {
+        alert(res.error);
+      }
+    });
+  };
+
+  // 🔥 Cuando el juego inicia, mostrar roles
+  socket.on("gameStarted", (data) => {
+    console.log("Game started:", data);
     
-    document.getElementById("roomId").innerText = roomId;
+    // Mostrar la palabra al host
+    wordDisplay.textContent = `📌 Palabra: ${data.word}`;
+    wordDisplay.classList.remove("hidden");
 
-    const playersList = document.getElementById("players");
-    const startBtn = document.getElementById("startBtn");
-
-    // 🔥 El host se une con su nombre real
-    socket.emit("joinRoom", { roomId, playerName: hostName, isHost: true }, (res) => {
-      console.log("Host joined:", res);
+    // Actualizar lista con roles
+    playersList.innerHTML = "";
+    data.players.forEach((p) => {
+      const li = document.createElement("li");
+      
+      if (p.role === "HOST") {
+        li.className = "host";
+        li.textContent = `👑 ${p.name} (Anfitrión)`;
+      } else if (p.role === "IMPOSTOR") {
+        li.className = "impostor";
+        li.textContent = `😈 ${p.name} (IMPOSTOR)`;
+      } else {
+        li.className = "player";
+        li.textContent = `🎬 ${p.name} (Jugador)`;
+      }
+      
+      playersList.appendChild(li);
     });
 
-    startBtn.onclick = () => {
-      console.log("Emit startGame:", roomId);
-      socket.emit("startGame", { roomId }, (res) => {
-        console.log("Respuesta startGame:", res);
-      });
-    };
+    // Cambiar controles
+    pregameControls.classList.add("hidden");
+    ingameControls.classList.remove("hidden");
+  });
 
-    // 🔥 Actualiza la lista de jugadores
-    socket.on("roomUpdate", (data) => {
-      if (data.roomId !== roomId) return;
-      console.log("roomUpdate:", data);
+  socket.on("roomUpdate", (data) => {
+    if (data.roomId !== roomId) return;
+    console.log("roomUpdate:", data);
+
+    // Si el juego no ha iniciado, mostrar lista normal
+    if (!data.started) {
+      wordDisplay.classList.add("hidden");
+      pregameControls.classList.remove("hidden");
+      ingameControls.classList.add("hidden");
 
       playersList.innerHTML = "";
       data.players.forEach((p) => {
@@ -116,39 +177,46 @@ document.addEventListener("DOMContentLoaded", () => {
         li.textContent = p;
         playersList.appendChild(li);
       });
-    });
-  }
-
+    }
+  });
+}
   // ================== player.html ==================
   if (path.endsWith("/player.html")) {
-    const params = new URLSearchParams(window.location.search);
-    const roomId = params.get("room");
-    const playerName = params.get("name") || "Jugador"; // 🔥 Leemos el nombre de la URL
+    // ================== player.html ==================
+if (path.endsWith("/player.html")) {
+  const params = new URLSearchParams(window.location.search);
+  const roomId = params.get("room");
+  const playerName = params.get("name") || "Jugador";
 
-    // 🔥 UNIRSE a la sala con el nombre real
-    socket.emit("joinRoom", { roomId, playerName }, (res) => {
-      if (!res.ok) {
-        alert("Error: " + res.error);
-        window.location.href = "/";
-      }
-    });
+  socket.emit("joinRoom", { roomId, playerName }, (res) => {
+    if (!res.ok) {
+      alert("Error: " + res.error);
+      window.location.href = "/";
+    }
+  });
 
-    // Mostrar estado de espera
-    const role = document.getElementById("role");
-    const word = document.getElementById("word");
-    role.innerText = "⏳ Esperando a que empiece el juego...";
+  const role = document.getElementById("role");
+  const word = document.getElementById("word");
+  role.innerText = "⏳ Esperando a que empiece el juego...";
+  word.innerText = "";
+
+  socket.on("roleAssigned", (data) => {
+    console.log("roleAssigned:", data);
+
+    if (data.role === "IMPOSTOR") {
+      role.innerText = "😈 Eres el IMPOSTOR";
+      word.innerText = "Tu misión: ¡Adivina la palabra!";
+    } else {
+      role.innerText = "🎬 Palabra secreta:";
+      word.innerText = data.word;
+    }
+  });
+
+  // 🔥 Resetear cuando hay nueva partida
+  socket.on("gameReset", () => {
+    role.innerText = "⏳ Esperando nueva partida...";
     word.innerText = "";
-
-    socket.on("roleAssigned", (data) => {
-      console.log("roleAssigned:", data);
-
-      if (data.role === "IMPOSTOR") {
-        role.innerText = "😈 Eres el IMPOSTOR";
-        word.innerText = "Tu misión: ¡Adivina la palabra!";
-      } else {
-        role.innerText = "🎬 Palabra secreta:";
-        word.innerText = data.word;
-      }
-    });
+  });
+}
   }
 });

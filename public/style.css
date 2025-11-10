@@ -327,3 +327,52 @@ button {
     font-size: 1.5em;
   }
 }
+.word-display {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1em;
+  border-radius: 12px;
+  font-size: 1.3em;
+  font-weight: bold;
+  margin: 1em 0;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+#players li.impostor {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  font-weight: bold;
+}
+
+#players li.player {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+#players li.host {
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  color: white;
+}
+
+#newGameBtn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+#newGameBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+#newWord {
+  margin-bottom: 0.5em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .word-display {
+    font-size: 1.1em;
+    padding: 0.8em;
+  }
+}
