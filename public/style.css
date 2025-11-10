@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1em;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 2.5em;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 450px;
+  width: 100%;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #2d3748;
+  margin-bottom: 0.5em;
+  font-size: 2.2em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+  color: #4a5568;
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+  font-size: 1.3em;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 0.5em;
+}
+
+input {
+  width: 100%;
+  margin: 0.5em 0;
+  padding: 0.9em;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+}
+
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+input::placeholder {
+  color: #a0aec0;
+}
+
+button {
+  width: 100%;
+  margin: 0.8em 0;
+  padding: 1em;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#createBtn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+#createBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+#createBtn:active {
+  transform: translateY(-1px);
+}
+
+#joinBtn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+#joinBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+#joinBtn:active {
+  transform: translateY(-1px);
+}
+
+#startBtn {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #2d3748;
+  box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4);
+  font-size: 1.2em;
+  margin-top: 1.5em;
+}
+
+#startBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(67, 233, 123, 0.6);
+}
+
+/* Lista de jugadores */
+#players {
+  list-style: none;
+  margin: 1.5em 0;
+  padding: 0;
+}
+
+#players li {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 1em;
+  margin: 0.5em 0;
+  border-radius: 10px;
+  font-weight: 500;
+  color: #2d3748;
+  animation: slideIn 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Player.html - Roles */
+#role {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+  animation: pulse 2s ease infinite;
+}
+
+#word {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #667eea;
+  padding: 0.5em;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 15px;
+  margin-top: 1em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5em;
+  }
+  
+  h1 {
+    font-size: 1.8em;
+  }
+  
+  button {
+    font-size: 1em;
+  }
+}
+.subtitle {
+  color: #718096;
+  font-size: 1.1em;
+  margin-bottom: 2em;
+  font-style: italic;
+}
+
+.menu-btn {
+  width: 100%;
+  margin: 1em 0;
+  padding: 1.5em;
+  font-size: 1.3em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.menu-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.hidden {
+  display: none;
+}
+
+.back-btn {
+  width: auto;
+  padding: 0.5em 1.5em;
+  background: #e2e8f0;
+  color: #2d3748;
+  font-size: 0.9em;
+  margin-bottom: 1em;
+  box-shadow: none;
+}
+
+.back-btn:hover {
+  background: #cbd5e0;
+  transform: none;
+}

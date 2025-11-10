@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>El Impostor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>🎭 El Impostor</h1>
+    <p class="subtitle">¿Quién es el impostor?</p>
+
+    <!-- Menú inicial -->
+    <div id="menu">
+      <button class="menu-btn" id="showCreateBtn">
+        🎬 Crear Sala
+      </button>
+      <button class="menu-btn" id="showJoinBtn">
+        🎮 Unirse a Sala
+      </button>
+    </div>
+
+    <!-- Formulario Crear (oculto) -->
+    <div id="createForm" class="hidden">
+      <button class="back-btn" id="backFromCreate">← Volver</button>
+      <h3>Crear sala nueva</h3>
+      <input id="hostName" placeholder="Tu nombre" />
+      <input id="word" placeholder="Película o palabra secreta" />
+      <button id="createBtn">Crear sala</button>
+    </div>
+
+    <!-- Formulario Unirse (oculto) -->
+    <div id="joinForm" class="hidden">
+      <button class="back-btn" id="backFromJoin">← Volver</button>
+      <h3>Unirse a sala existente</h3>
+      <input id="playerName" placeholder="Tu nombre" />
+      <input id="roomId" placeholder="Código (ej. 4827)" />
+      <button id="joinBtn">Unirse</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
