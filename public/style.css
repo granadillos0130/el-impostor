@@ -44,6 +44,13 @@ h1 {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.subtitle {
+  color: #718096;
+  font-size: 1.1em;
+  margin-bottom: 2em;
+  font-style: italic;
+}
+
 h3 {
   color: #4a5568;
   margin-top: 1.5em;
@@ -88,6 +95,49 @@ button {
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.menu-btn {
+  width: 100%;
+  margin: 1em 0;
+  padding: 1.5em;
+  font-size: 1.3em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.menu-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.menu-btn:active {
+  transform: translateY(-2px);
+}
+
+.hidden {
+  display: none;
+}
+
+.back-btn {
+  width: auto;
+  padding: 0.5em 1.5em;
+  background: #e2e8f0;
+  color: #2d3748;
+  font-size: 0.9em;
+  margin-bottom: 1em;
+  box-shadow: none;
+  text-transform: none;
+}
+
+.back-btn:hover {
+  background: #cbd5e0;
+  transform: none;
 }
 
 #createBtn {
@@ -178,6 +228,7 @@ button {
   border-radius: 15px;
   margin-top: 1em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  word-break: break-word;
 }
 
 @keyframes pulse {
@@ -189,61 +240,90 @@ button {
   }
 }
 
-/* Responsivo */
-@media (max-width: 480px) {
+/* 📱 RESPONSIVE PARA MÓVILES */
+@media (max-width: 768px) {
+  body {
+    padding: 0.5em;
+  }
+
   .card {
     padding: 1.5em;
+    max-width: 95%;
+    border-radius: 15px;
   }
   
   h1 {
     font-size: 1.8em;
   }
+
+  .subtitle {
+    font-size: 1em;
+    margin-bottom: 1.5em;
+  }
+
+  h3 {
+    font-size: 1.1em;
+    margin-top: 1em;
+  }
+  
+  input {
+    padding: 1em;
+    font-size: 16px; /* Evita zoom en iOS */
+    border-radius: 10px;
+  }
   
   button {
+    padding: 1.2em;
     font-size: 1em;
+    border-radius: 10px;
+  }
+
+  .menu-btn {
+    padding: 1.3em;
+    font-size: 1.1em;
+  }
+
+  #startBtn {
+    font-size: 1.1em;
+    padding: 1.2em;
+  }
+
+  #role {
+    font-size: 1.5em;
+  }
+
+  #word {
+    font-size: 1.8em;
+    padding: 0.7em;
+  }
+
+  #players li {
+    padding: 0.9em;
+    font-size: 0.95em;
   }
 }
-.subtitle {
-  color: #718096;
-  font-size: 1.1em;
-  margin-bottom: 2em;
-  font-style: italic;
-}
 
-.menu-btn {
-  width: 100%;
-  margin: 1em 0;
-  padding: 1.5em;
-  font-size: 1.3em;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-}
+/* 📱 MÓVILES PEQUEÑOS */
+@media (max-width: 380px) {
+  .card {
+    padding: 1.2em;
+  }
 
-.menu-btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-}
+  h1 {
+    font-size: 1.5em;
+  }
 
-.hidden {
-  display: none;
-}
+  button {
+    font-size: 0.95em;
+    padding: 1em;
+  }
 
-.back-btn {
-  width: auto;
-  padding: 0.5em 1.5em;
-  background: #e2e8f0;
-  color: #2d3748;
-  font-size: 0.9em;
-  margin-bottom: 1em;
-  box-shadow: none;
-}
+  .menu-btn {
+    font-size: 1em;
+    padding: 1.2em;
+  }
 
-.back-btn:hover {
-  background: #cbd5e0;
-  transform: none;
+  #word {
+    font-size: 1.5em;
+  }
 }
